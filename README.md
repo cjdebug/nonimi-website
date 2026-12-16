@@ -1,6 +1,6 @@
 # NONIMI
 
-NONIMI is a student-led community animal welfare initiative associated with NSBM Green University. This preview includes the navigation and hero.
+NONIMI is a student-led community animal welfare initiative associated with NSBM Green University. This preview includes the navigation, hero, About NONIMI and Our Work.
 
 ## Preview in Live Server
 
@@ -28,3 +28,4 @@ The preview uses photographs under the [Unsplash License](https://unsplash.com/l
 | `hero-08.jpg` | [Amber Kipp](https://unsplash.com/photos/-XlriOSKgGk) |
 | `hero-09.jpg` | [Zoshua Colah](https://unsplash.com/photos/Jn0ybI7uhxA) |
 | `hero-10.jpg` | [Kamil Klyta](https://unsplash.com/photos/kg-4JpsNss8) |
+| `about-animal-care.webp` | [Vitaly Gariev](https://unsplash.com/photos/lAQ9cLd-lNs) |

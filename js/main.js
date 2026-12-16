@@ -1,6 +1,7 @@
 const menuToggle = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#primary-navigation');
 const mobileLayout = window.matchMedia('(max-width: 56rem)');
+const localNavLinks = [...navigation.querySelectorAll('a[href^="#"]')];
 
 function setMenuOpen(isOpen) {
   menuToggle.setAttribute('aria-expanded', String(isOpen));
@@ -18,12 +19,24 @@ document.querySelector('.site-header').addEventListener('keydown', (event) => {
   }
 });
 
-navigation.querySelector('[href="#home"]').addEventListener('click', () => {
-  if (mobileLayout.matches) {
+localNavLinks.forEach((link) => {
+  link.addEventListener('click', (event) => {
+    if (!mobileLayout.matches || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
     setMenuOpen(false);
-    document.querySelector('main').focus({ preventScroll: true });
-  }
+    const target = document.querySelector(link.hash === '#home' ? '#main-content' : link.hash);
+    target.focus({ preventScroll: true });
+  });
 });
+
+function updateCurrentLink() {
+  const currentLink = localNavLinks.find((link) => link.hash === window.location.hash) ?? localNavLinks[0];
+  navigation.querySelector('[aria-current]')?.removeAttribute('aria-current');
+  currentLink.setAttribute('aria-current', 'location');
+}
+
+window.addEventListener('hashchange', updateCurrentLink);
+updateCurrentLink();
 
 mobileLayout.addEventListener('change', (event) => {
   const focusedElement = document.activeElement;
