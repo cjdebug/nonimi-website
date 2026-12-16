@@ -37,7 +37,7 @@
           <li><a href="#home" aria-current="location">Home</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#work">Our Work</a></li>
-          <li><a href="https://nonimi.netlify.app/#impact" data-preview="Our Impact">Our Impact</a></li>
+          <li><a href="#impact">Our Impact</a></li>
           <li><a href="https://nonimi.netlify.app/#contact" data-preview="Contact">Contact</a></li>
           <li><a class="button button-outline" href="https://nonimi.netlify.app/#support" data-preview="Support Us">Support Us</a></li>
         </ul>
@@ -198,6 +198,87 @@
         </ol>
       </div>
     </section>
+    <section class="content-section impact-section" id="impact" aria-labelledby="impact-title" tabindex="-1">
+      <div class="container">
+        <div class="impact-heading">
+          <p class="section-label">Our Impact</p>
+          <h2 class="section-heading" id="impact-title">Honest reporting.<br>Meaningful progress.</h2>
+          <p class="section-intro">We take responsibility for every contribution. We’ll share figures and supporting evidence once the team has verified them.</p>
+        </div>
+
+        <div class="impact-board">
+          <figure class="impact-photo">
+            <div class="impact-photo-media">
+              <img src="assets/images/impact-dogs.webp" alt="Two dogs resting beside a stone wall" width="840" height="665" loading="lazy" decoding="async">
+            </div>
+            <figcaption>Illustrative photograph from Unsplash.</figcaption>
+          </figure>
+
+          <dl class="impact-metrics">
+            <div class="impact-metric impact-metric-teal">
+              <dt>Feeding programmes completed</dt>
+              <dd class="impact-value"><span aria-hidden="true">—</span><span class="visually-hidden">Awaiting verification</span></dd>
+            </div>
+            <div class="impact-metric impact-metric-green">
+              <dt>Animals supported</dt>
+              <dd class="impact-value"><span aria-hidden="true">—</span><span class="visually-hidden">Awaiting verification</span></dd>
+            </div>
+            <div class="impact-metric impact-metric-cream">
+              <dt>Active volunteers</dt>
+              <dd class="impact-value"><span aria-hidden="true">—</span><span class="visually-hidden">Awaiting verification</span></dd>
+            </div>
+            <div class="impact-metric impact-metric-forest">
+              <dt>Partner shelters</dt>
+              <dd class="impact-value"><span aria-hidden="true">—</span><span class="visually-hidden">Awaiting verification</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <p class="impact-note">A dash means the figure is awaiting verification.</p>
+        <p class="impact-promise"><strong>Our long-term promise</strong> is to grow carefully, work with trusted partners, protect personal information and report accurately on activities and funds.</p>
+      </div>
+    </section>
+
+    <section class="content-section project-gallery" id="gallery" aria-labelledby="project-gallery-title">
+      <div class="container">
+        <div class="project-gallery-heading">
+          <p class="section-label">Project Gallery</p>
+          <h2 class="section-heading" id="project-gallery-title">Moments that matter.</h2>
+          <p class="section-intro">These placeholders will be replaced with approved NONIMI project photos and captions about each activity.</p>
+        </div>
+
+        <div class="project-gallery-grid">
+          <figure class="project-gallery-item project-gallery-item-wide">
+            <div class="project-photo-placeholder">
+              <img src="assets/icons/project-photo-placeholder.svg" alt="" width="32" height="32">
+              <span>Project photo pending</span>
+            </div>
+            <figcaption hidden></figcaption>
+          </figure>
+          <figure class="project-gallery-item">
+            <div class="project-photo-placeholder">
+              <img src="assets/icons/project-photo-placeholder.svg" alt="" width="32" height="32">
+              <span>Project photo pending</span>
+            </div>
+            <figcaption hidden></figcaption>
+          </figure>
+          <figure class="project-gallery-item">
+            <div class="project-photo-placeholder">
+              <img src="assets/icons/project-photo-placeholder.svg" alt="" width="32" height="32">
+              <span>Project photo pending</span>
+            </div>
+            <figcaption hidden></figcaption>
+          </figure>
+          <figure class="project-gallery-item project-gallery-item-wide">
+            <div class="project-photo-placeholder">
+              <img src="assets/icons/project-photo-placeholder.svg" alt="" width="32" height="32">
+              <span>Project photo pending</span>
+            </div>
+            <figcaption hidden></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
   </main>
 
   <dialog class="section-dialog" aria-labelledby="section-dialog-title" aria-describedby="section-dialog-description">
@@ -206,6 +287,18 @@
     <div class="dialog-actions">
       <a class="button button-primary original-section-link" href="https://nonimi.netlify.app/">Visit original site</a>
       <form method="dialog"><button class="button dialog-close" autofocus>Close</button></form>
+    </div>
+  </dialog>
+
+  <dialog class="photo-lightbox" aria-labelledby="photo-lightbox-title" aria-describedby="photo-lightbox-caption">
+    <div class="photo-lightbox-content">
+      <div class="photo-lightbox-header">
+        <h2 id="photo-lightbox-title">Project photo</h2>
+        <button class="button photo-lightbox-close" type="button" autofocus>Close</button>
+      </div>
+      <figure>
+        <figcaption id="photo-lightbox-caption" hidden></figcaption>
+      </figure>
     </div>
   </dialog>
 </body>

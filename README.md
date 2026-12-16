@@ -1,6 +1,6 @@
 # NONIMI
 
-NONIMI is a student-led community animal welfare initiative associated with NSBM Green University. This preview includes the navigation, hero, About NONIMI and Our Work.
+NONIMI is a student-led community animal welfare initiative associated with NSBM Green University. This preview runs from the navigation and hero through the Project Gallery.
 
 ## Preview in Live Server
 
@@ -11,6 +11,25 @@ Open the project folder in VS Code. With the Live Server extension available, ri
 1. Put the approved project photographs in `assets/images/`. Portrait images cropped to 400 × 500 pixels or larger fit the gallery well.
 2. In `index.html`, find `.hero-gallery` and update each image's `src` and `alt`. The `alt` text should briefly describe what is visible. Update `width` and `height` to match the replacement file's dimensions.
 3. Update the caption when genuine project photographs replace the temporary images. Preview the photos on a phone-sized screen to check how they crop.
+
+## Update verified impact figures
+
+Find `id="impact"` in `index.html`. Each label is in a `<dt>` followed by its value in `<dd class="impact-value">`. Once the team verifies a number, replace both `<span>` elements inside that `<dd>` with the verified number as plain text. Keep the dash and its screen-reader label for each figure awaiting verification. Update the note beneath the grid when the figures are complete.
+
+## Add project gallery photographs and captions
+
+1. Save approved project photos in `assets/images/`. An optimized thumbnail and a larger image keep the page quick to load. You can use a single optimized image for both if it looks clear in the lightbox.
+2. In `index.html`, find `id="gallery"`. Keep the existing `<figure>` and replace its `project-photo-placeholder` block with the link and image below. Set `href` to the larger photo, `src` to the thumbnail, `width` and `height` to the thumbnail’s actual pixel size, and `alt` to a brief description of what is visible.
+
+   ```html
+   <a class="project-photo-link" href="assets/images/activity-large.webp">
+     <img src="assets/images/activity-thumb.webp" alt="Describe what is visible" width="800" height="600" loading="lazy" decoding="async">
+     <span class="project-photo-action">View larger</span>
+   </a>
+   ```
+
+3. Remove `hidden` from the `<figcaption>` within that figure and add a short description of what happened. Include the date and general location where appropriate. The lightbox uses the same caption.
+4. Keep the placeholders for slots awaiting photos. When all slots are filled, update the introductory paragraph. Preview in Live Server and open each photo to check the caption, keyboard focus and larger image.
 
 ## Temporary photo credits
 
@@ -29,3 +48,4 @@ The preview uses photographs under the [Unsplash License](https://unsplash.com/l
 | `hero-09.jpg` | [Zoshua Colah](https://unsplash.com/photos/Jn0ybI7uhxA) |
 | `hero-10.jpg` | [Kamil Klyta](https://unsplash.com/photos/kg-4JpsNss8) |
 | `about-animal-care.webp` | [Vitaly Gariev](https://unsplash.com/photos/lAQ9cLd-lNs) |
+| `impact-dogs.webp` | [Marian Florinel Condruz](https://unsplash.com/photos/fhKhklplTyQ) |

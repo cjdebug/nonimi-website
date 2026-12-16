@@ -377,6 +377,137 @@ a { color: inherit; }
   .activity-card:hover { border-color: var(--teal); }
 }
 
+.impact-section { padding-block-end: clamp(3rem, 7vw, 6.5rem); }
+
+.impact-heading, .project-gallery-heading {
+  padding-block: clamp(3rem, 6vw, 5rem) var(--space-5);
+  border-block-start: 1px solid rgb(23 53 46 / 24%);
+}
+
+.impact-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  border: 1px solid rgb(23 53 46 / 24%);
+  border-radius: var(--photo-radius);
+  overflow: hidden;
+}
+
+.impact-photo {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: var(--forest);
+  color: var(--cream);
+}
+
+.impact-photo-media { position: relative; }
+
+.impact-photo img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 52% center;
+}
+
+.impact-photo figcaption { padding: var(--space-1) var(--space-3); font-size: 0.82rem; }
+
+.impact-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  margin: 0;
+}
+
+.impact-metric {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  min-block-size: clamp(9rem, 16vw, 13rem);
+  padding: clamp(0.85rem, 3vw, 2rem);
+}
+
+.impact-metric-teal { background: var(--teal); color: var(--white); }
+.impact-metric-green { background: var(--soft-green); color: var(--forest); }
+.impact-metric-cream { background: var(--cream); color: var(--forest); }
+.impact-metric-forest { background: var(--forest); color: var(--cream); }
+
+.impact-metric dt {
+  padding-block-end: var(--space-2);
+  border-block-end: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  font: 800 clamp(0.9rem, 1.65vw, 1.125rem)/1.3 var(--font-heading);
+}
+
+.impact-value {
+  margin: 0;
+  font: 800 clamp(2.4rem, 6vw, 5.25rem)/1 var(--font-heading);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.impact-note { margin-block-start: var(--space-2); color: var(--teal); font-size: 0.9rem; }
+.impact-promise { max-inline-size: 65ch; margin-block-start: var(--space-4); }
+
+.project-gallery { padding-block-end: clamp(3rem, 7vw, 6.5rem); }
+
+.project-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-4) var(--space-3);
+}
+
+.project-gallery-item { grid-column: span 5; min-inline-size: 0; }
+.project-gallery-item-wide { grid-column: span 7; }
+
+.project-photo-placeholder, .project-photo-link {
+  display: grid;
+  position: relative;
+  block-size: clamp(12rem, 25vw, 20rem);
+  border-radius: var(--photo-radius);
+  overflow: hidden;
+}
+
+.project-photo-placeholder {
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px dashed rgb(23 53 46 / 45%);
+  background: rgb(16 75 67 / 7%);
+  color: var(--teal);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.project-gallery-item-wide .project-photo-placeholder { background: rgb(164 213 130 / 23%); }
+.project-photo-link:focus-visible { outline-color: var(--teal); }
+
+.project-photo-link img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.project-photo-action {
+  z-index: 1;
+  align-self: end;
+  justify-self: end;
+  margin: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: 99px;
+  background: var(--forest);
+  color: var(--cream);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.project-gallery-item figcaption { margin-block-start: var(--space-2); line-height: 1.5; }
+
 .section-dialog {
   inline-size: min(31rem, calc(100% - 2 * var(--page-gutter)));
   padding: clamp(1.25rem, 4vw, 2rem);
@@ -393,6 +524,44 @@ a { color: inherit; }
 .dialog-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-block-start: var(--space-4); }
 .dialog-close { border-color: var(--teal); background: transparent; color: var(--green-text); }
 .dialog-close:hover { background: var(--white); }
+
+.photo-lightbox {
+  inline-size: min(64rem, calc(100% - 2 * var(--page-gutter)));
+  max-block-size: calc(100% - 2rem);
+  padding: 0;
+  border: 0;
+  border-radius: var(--photo-radius);
+  background: var(--forest);
+  color: var(--cream);
+  overscroll-behavior: contain;
+}
+
+.photo-lightbox::backdrop { background: rgb(9 43 39 / 88%); }
+html:has(.photo-lightbox[open]) { overflow: hidden; scrollbar-gutter: stable; }
+.photo-lightbox-content { padding: clamp(1rem, 3vw, 1.75rem); }
+
+.photo-lightbox-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-block-end: var(--space-3);
+}
+
+.photo-lightbox-header h2 { font-size: clamp(1.2rem, 3vw, 1.5rem); }
+.photo-lightbox-close { border-color: var(--soft-green); background: transparent; color: var(--cream); }
+.photo-lightbox-close:hover { background: var(--soft-green); color: var(--forest); }
+
+.photo-lightbox-image {
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: 65vh;
+  max-block-size: 65dvh;
+  object-fit: contain;
+}
+
+.photo-lightbox figcaption { margin-block-start: var(--space-3); }
 
 @media (max-width: 56rem) {
   .header-inner { min-block-size: 4.75rem; flex-wrap: wrap; gap: var(--space-2); padding-block: var(--space-2); }
@@ -418,11 +587,15 @@ a { color: inherit; }
   .hero-doodle-right { inset-inline-end: 3%; }
   .hero-doodle-spark { inset-inline-end: 13%; }
   .activity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project-gallery-item { grid-column: auto; }
 }
 
 @media (max-width: 46rem) {
   .about-layout { grid-template-columns: minmax(0, 1fr); }
   .about-photo img { aspect-ratio: 4 / 3; }
+  .impact-board { grid-template-columns: minmax(0, 1fr); }
+  .impact-photo-media { aspect-ratio: 16 / 9; }
 }
 
 @media (max-width: 39rem) {
@@ -435,6 +608,8 @@ a { color: inherit; }
   .gallery-photo:nth-child(2) { translate: 0 var(--gallery-step); }
   .hero-gallery figcaption { margin-block-start: calc(var(--gallery-step) + var(--space-3)); }
   .activity-grid { grid-template-columns: minmax(0, 1fr); }
+  .project-gallery-grid { grid-template-columns: minmax(0, 1fr); }
+  .project-photo-placeholder, .project-photo-link { block-size: auto; aspect-ratio: 4 / 3; }
 }
 
 @media (prefers-reduced-motion: reduce) {
