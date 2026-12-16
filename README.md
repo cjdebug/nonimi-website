@@ -1,10 +1,22 @@
 # NONIMI
 
-NONIMI is a student-led community animal welfare initiative associated with NSBM Green University. This preview runs from the navigation and hero through the Project Gallery.
+NONIMI is a student-led community animal welfare initiative associated with NSBM Green University. The preview includes all planned page sections. The volunteer and animal report forms are available for local validation only.
 
 ## Preview in Live Server
 
 Open the project folder in VS Code. With the Live Server extension available, right-click `index.html` and select **Open with Live Server**. The local page opens in your browser and reloads as you save changes.
+
+## Preview the forms
+
+Open Volunteer Registration or Report an Animal from the footer. Use sample values and choose **Check form**. Try leaving a required field empty, entering an invalid volunteer email and filling a required text field with only spaces. Correct those fields and check again to see the local validation message.
+
+Both forms use `method="dialog"` during development and have no submission URL. The Check form buttons stay disabled until the local validation handler is ready. The handler stops submission and checks inputs in the browser. It sends and saves no form data.
+
+In Phase 09, confirm ownership and recipients for both Formspree forms before adding approved endpoints. Set the approved action and POST method, replace the preview handler with live submission handling, and update the form notices. Confirm errors, loading feedback and a success message based on the service response before launch.
+
+## Confirm contact and SDG wording
+
+Confirm the public email address and telephone number shown in Contact before removing the review note. The original site discusses food security and responsible resource use. The rebuild links those themes to the relevant UN goals and describes their relationship to NONIMI’s planned animal welfare work.
 
 ## Replace the hero photos
 

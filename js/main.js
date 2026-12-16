@@ -30,9 +30,11 @@ localNavLinks.forEach((link) => {
 });
 
 function updateCurrentLink() {
-  const currentLink = localNavLinks.find((link) => link.hash === window.location.hash) ?? localNavLinks[0];
+  const hash = window.location.hash || '#home';
+  const section = hash === '#education' ? '#work' : hash;
+  const currentLink = localNavLinks.find((link) => link.hash === section);
   navigation.querySelector('[aria-current]')?.removeAttribute('aria-current');
-  currentLink.setAttribute('aria-current', 'location');
+  currentLink?.setAttribute('aria-current', 'location');
 }
 
 window.addEventListener('hashchange', updateCurrentLink);
@@ -49,22 +51,28 @@ mobileLayout.addEventListener('change', (event) => {
   }
 });
 
-const sectionDialog = document.querySelector('.section-dialog');
-const dialogTitle = sectionDialog.querySelector('h2');
-const originalSectionLink = sectionDialog.querySelector('.original-section-link');
+document.querySelectorAll('[data-preview-form]').forEach((form) => {
+  const status = form.querySelector('.form-status');
+  const requiredText = form.querySelectorAll('input[type="text"][required], textarea[required]');
 
-if (typeof sectionDialog.showModal === 'function') {
-  document.querySelectorAll('[data-preview]').forEach((link) => {
-    link.addEventListener('click', (event) => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-
-      event.preventDefault();
-      dialogTitle.textContent = `${link.dataset.preview} is coming soon`;
-      originalSectionLink.href = link.href;
-      sectionDialog.showModal();
-    });
+  form.addEventListener('input', (event) => {
+    event.target.setCustomValidity('');
+    status.textContent = '';
   });
-}
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    requiredText.forEach((field) => {
+      field.setCustomValidity(field.value.trim() ? '' : 'Enter a value for this field.');
+    });
+
+    if (form.reportValidity()) {
+      status.textContent = 'Fields checked locally. Sending is disabled in this preview.';
+    }
+  });
+
+  form.querySelector('.form-check').disabled = false;
+});
 
 const projectGallery = document.querySelector('.project-gallery-grid');
 const photoLightbox = document.querySelector('.photo-lightbox');

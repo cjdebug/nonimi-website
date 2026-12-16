@@ -38,8 +38,8 @@
           <li><a href="#about">About</a></li>
           <li><a href="#work">Our Work</a></li>
           <li><a href="#impact">Our Impact</a></li>
-          <li><a href="https://nonimi.netlify.app/#contact" data-preview="Contact">Contact</a></li>
-          <li><a class="button button-outline" href="https://nonimi.netlify.app/#support" data-preview="Support Us">Support Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a class="button button-outline" href="#support">Support Us</a></li>
         </ul>
       </nav>
     </div>
@@ -175,7 +175,7 @@
             <h3>Volunteering</h3>
             <p>Bring together students and residents to help with feeding days, supply drives and awareness campaigns.</p>
           </li>
-          <li class="activity-card">
+          <li class="activity-card" id="education" tabindex="-1">
             <div class="activity-header" aria-hidden="true">
               <span class="activity-icon">
                 <svg viewBox="0 0 24 24"><path d="M12 7v14m0-14a4 4 0 0 0-4-4H2v15h7a3 3 0 0 1 3 3 3 3 0 0 1 3-3h7V3h-6a4 4 0 0 0-4 4z"/></svg>
@@ -239,7 +239,7 @@
       </div>
     </section>
 
-    <section class="content-section project-gallery" id="gallery" aria-labelledby="project-gallery-title">
+    <section class="content-section project-gallery" id="gallery" aria-labelledby="project-gallery-title" tabindex="-1">
       <div class="container">
         <div class="project-gallery-heading">
           <p class="section-label">Project Gallery</p>
@@ -279,16 +279,255 @@
         </div>
       </div>
     </section>
+    <section class="involvement-section" id="get-involved" aria-labelledby="involvement-title" tabindex="-1">
+      <div class="container">
+        <p class="section-label">Get Involved</p>
+        <h2 class="section-heading" id="involvement-title">Kindness starts with you.</h2>
+        <p class="section-intro">Choose a practical way to help stray animals in your community.</p>
+
+        <div class="involvement-grid">
+          <article class="involvement-card">
+            <span class="activity-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/><circle cx="9" cy="7" r="4"/></svg>
+            </span>
+            <h3>Give your time</h3>
+            <p>Help with feeding activities, organise supplies, support shelters or offer skills such as design and website updates.</p>
+            <a class="button button-outline" href="#volunteer">Volunteer with NONIMI</a>
+          </article>
+          <article class="involvement-card">
+            <span class="activity-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 7h18v13H3zM3 7l3-4h12l3 4M12 3v8m-3 3h6"/></svg>
+            </span>
+            <h3>Contribute supplies</h3>
+            <p>Offer suitable food, clean water containers or other items requested by a verified shelter or project coordinator.</p>
+            <a class="button button-outline" href="#support">Find ways to contribute</a>
+          </article>
+          <article class="involvement-card">
+            <span class="activity-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 10h4l10-5v14l-10-5H4a2 2 0 0 1-2-2 2 2 0 0 1 2-2Zm3 4 2 6h3l-2-5m11-5 1-1m-1 5 1 1"/></svg>
+            </span>
+            <h3>Spread awareness</h3>
+            <p>Share animal welfare information, invite others to take part and help your community learn about responsible care.</p>
+            <a class="button button-outline" href="#education">Explore community education</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section form-section" id="volunteer" aria-labelledby="volunteer-title" tabindex="-1">
+      <div class="container form-layout">
+        <div>
+          <p class="section-label">Volunteer Registration</p>
+          <h2 class="section-heading" id="volunteer-title">Be part of a kinder tomorrow.</h2>
+          <p class="section-intro">Tell the team how you’d like to help. Your interests and availability can help NONIMI plan future activities.</p>
+        </div>
+
+        <form class="form-card" id="volunteer-form" method="dialog" autocomplete="off" aria-labelledby="volunteer-form-title" aria-describedby="volunteer-preview volunteer-privacy" data-preview-form>
+          <h3 id="volunteer-form-title">Volunteer interest form</h3>
+          <p class="form-preview" id="volunteer-preview">Preview only. Use sample details to check the form. Sending is disabled.</p>
+          <p class="form-hint">Fields marked with * are required.</p>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="volunteer-name">Full name <span aria-hidden="true">*</span></label>
+              <input id="volunteer-name" name="Full Name" type="text" maxlength="100" required>
+            </div>
+            <div class="form-field">
+              <label for="volunteer-email">Email address <span aria-hidden="true">*</span></label>
+              <input id="volunteer-email" name="Email" type="email" maxlength="254" required>
+            </div>
+            <div class="form-field">
+              <label for="volunteer-location">Town or district <span>(optional)</span></label>
+              <input id="volunteer-location" name="Location" type="text" maxlength="100">
+            </div>
+            <div class="form-field">
+              <label for="volunteer-interest">How would you like to help? <span aria-hidden="true">*</span></label>
+              <select id="volunteer-interest" name="Interest" required>
+                <option value="">Choose one</option>
+                <option>Feeding activities</option>
+                <option>Food and supply collection</option>
+                <option>Shelter support</option>
+                <option>Fundraising</option>
+                <option>Social media or design</option>
+                <option>Website support</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-field form-field-full">
+              <label for="volunteer-message">Availability or relevant skills <span>(optional)</span></label>
+              <textarea id="volunteer-message" name="Message" rows="3" maxlength="600"></textarea>
+            </div>
+          </div>
+
+          <p class="form-hint form-privacy" id="volunteer-privacy">The team would use these details to organise volunteering and follow up. Leave out sensitive information, including ID numbers and home addresses.</p>
+          <button class="button button-primary form-check" type="submit" disabled>Check form</button>
+          <p class="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="content-section form-section report-section" id="report" aria-labelledby="report-title" tabindex="-1">
+      <div class="container form-layout">
+        <div>
+          <p class="section-label">Report an Animal</p>
+          <h2 class="section-heading" id="report-title">Seen an animal that may need help?</h2>
+          <p class="section-intro">An animal report gives the NONIMI team basic information to review and, where possible, suggest a suitable shelter or veterinary service.</p>
+          <aside class="report-safety" aria-labelledby="report-safety-title">
+            <p id="report-safety-title"><strong>Reporting safety</strong></p>
+            <p id="report-safety-description">This is not an emergency rescue service. If an animal is seriously injured or in immediate danger, contact a qualified veterinarian or appropriate local rescue service directly.</p>
+          </aside>
+        </div>
+
+        <form class="form-card" id="animal-report-form" method="dialog" autocomplete="off" aria-labelledby="report-form-title" aria-describedby="report-safety-description report-preview report-privacy" data-preview-form>
+          <h3 id="report-form-title">Animal concern form</h3>
+          <p class="form-preview" id="report-preview">Preview only. Use a sample situation to check the form. Sending is disabled.</p>
+          <p class="form-hint">Fields marked with * are required.</p>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="animal-type">Animal type <span aria-hidden="true">*</span></label>
+              <select id="animal-type" name="Animal Type" required>
+                <option value="">Choose one</option>
+                <option>Dog</option>
+                <option>Cat</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="animal-concern">Type of concern <span aria-hidden="true">*</span></label>
+              <select id="animal-concern" name="Concern Type" required>
+                <option value="">Choose one</option>
+                <option>Food or clean water</option>
+                <option>Possible injury</option>
+                <option>Needs shelter support</option>
+                <option>Abandoned animal</option>
+                <option>Other concern</option>
+              </select>
+            </div>
+            <div class="form-field form-field-full">
+              <label for="animal-location">General location <span aria-hidden="true">*</span></label>
+              <input id="animal-location" name="Location" type="text" maxlength="160" aria-describedby="animal-location-hint" required>
+              <p class="form-hint" id="animal-location-hint">Give a town or nearby public landmark.</p>
+            </div>
+            <div class="form-field form-field-full">
+              <label for="animal-details">What did you notice? <span aria-hidden="true">*</span></label>
+              <textarea id="animal-details" name="Details" rows="4" maxlength="1200" aria-describedby="animal-details-hint" required></textarea>
+              <p class="form-hint" id="animal-details-hint">Describe what happened and when you saw the animal.</p>
+            </div>
+            <div class="form-field form-field-full">
+              <label for="report-contact">Your email or phone <span>(optional)</span></label>
+              <input id="report-contact" name="Contact Details" type="text" maxlength="254" aria-describedby="report-privacy">
+            </div>
+          </div>
+
+          <p class="form-hint form-privacy" id="report-privacy">Leave contact details only if you want the team to follow up. Keep other people’s personal information and private addresses out of the report.</p>
+          <button class="button button-primary form-check" type="submit" disabled>Check form</button>
+          <p class="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="content-section support-section" id="support" aria-labelledby="support-title" tabindex="-1">
+      <div class="container">
+        <div class="support-panel">
+          <div>
+            <p class="section-label">Support NONIMI</p>
+            <h2 class="section-heading" id="support-title">Small help. Real care.</h2>
+            <p class="section-intro">Talk to the project team about verified needs before arranging a contribution.</p>
+            <a class="button button-dark" href="#contact">Contact NONIMI</a>
+          </div>
+          <dl class="support-options">
+            <div><dt>Donate supplies</dt><dd>Ask which food, water containers or other essentials would be useful.</dd></div>
+            <div><dt>Sponsor an activity</dt><dd>Discuss what an upcoming activity needs and how you could support it.</dd></div>
+            <div><dt>Explore a partnership</dt><dd>Get in touch if your organisation would like to work with the team on a welfare initiative.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section sdg-section" id="sdg" aria-labelledby="sdg-title" tabindex="-1">
+      <div class="container">
+        <p class="section-label">Sustainable Development Goals</p>
+        <h2 class="section-heading" id="sdg-title">Our SDG connection.</h2>
+        <p class="section-intro">NONIMI’s focus is animal welfare. The project recognises two wider themes in the UN goals: food security and responsible resource use.</p>
+        <div class="sdg-grid">
+          <article class="sdg-card">
+            <span class="sdg-number" aria-hidden="true">02</span>
+            <div>
+              <h3><a href="https://sdgs.un.org/goals/goal2">Goal 2 · Zero Hunger</a></h3>
+              <p>Goal 2 addresses hunger and food security for people. NONIMI’s focus on reliable access to suitable food for stray animals reflects a related concern in animal welfare.</p>
+            </div>
+          </article>
+          <article class="sdg-card">
+            <span class="sdg-number" aria-hidden="true">12</span>
+            <div>
+              <h3><a href="https://sdgs.un.org/goals/goal12">Goal 12 · Responsible Consumption and Production</a></h3>
+              <p>NONIMI’s plans to match supply contributions to verified needs and track what is distributed reflect the goal’s emphasis on using resources responsibly.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section contact-section" id="contact" aria-labelledby="contact-title" tabindex="-1">
+      <div class="container contact-layout">
+        <div>
+          <p class="section-label">Contact</p>
+          <h2 class="section-heading" id="contact-title">Let’s build a more caring community.</h2>
+          <p class="section-intro">We welcome enquiries from volunteers, local businesses, shelters, veterinary professionals and community members who share our commitment to animal welfare.</p>
+        </div>
+
+        <div class="contact-card">
+          <h3>NONIMI project team</h3>
+          <p>Student-led community animal welfare initiative<br>NSBM Green University</p>
+          <address class="contact-address">
+            <a href="mailto:Nonimicrest7@gmail.com"><span>Email</span>Nonimicrest7@gmail.com</a>
+            <a href="tel:+94755168487"><span>Phone</span>075 516 8487</a>
+          </address>
+          <p class="contact-review">Email and phone are from the original site. The team will confirm both before launch.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <dialog class="section-dialog" aria-labelledby="section-dialog-title" aria-describedby="section-dialog-description">
-    <h2 id="section-dialog-title">Coming soon</h2>
-    <p id="section-dialog-description">This section is coming to the rebuilt site. You can still visit it on the original NONIMI website.</p>
-    <div class="dialog-actions">
-      <a class="button button-primary original-section-link" href="https://nonimi.netlify.app/">Visit original site</a>
-      <form method="dialog"><button class="button dialog-close" autofocus>Close</button></form>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-layout">
+        <div class="footer-brand">
+          <a class="brand" href="#home">
+            <span class="brand-name">NONIMI</span>
+            <span class="brand-slogan" lang="si">අහරින් ජීවයට, කරුණාවෙන් හෙටට.</span>
+          </a>
+          <p>Compassion in action for stray animals and the communities around them.</p>
+        </div>
+
+        <nav class="footer-navigation" aria-label="Footer navigation">
+          <div>
+            <h2>Explore</h2>
+            <ul role="list">
+              <li><a href="#about">About NONIMI</a></li>
+              <li><a href="#work">Our Work</a></li>
+              <li><a href="#impact">Our Impact</a></li>
+              <li><a href="#gallery">Project Gallery</a></li>
+              <li><a href="#sdg">SDG Connection</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Take action</h2>
+            <ul role="list">
+              <li><a href="#get-involved">Get Involved</a></li>
+              <li><a href="#volunteer">Volunteer Registration</a></li>
+              <li><a href="#report">Report an Animal</a></li>
+              <li><a href="#support">Support NONIMI</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <p class="footer-copyright">© 2026 NONIMI. NSBM Green University student project.</p>
     </div>
-  </dialog>
+  </footer>
 
   <dialog class="photo-lightbox" aria-labelledby="photo-lightbox-title" aria-describedby="photo-lightbox-caption">
     <div class="photo-lightbox-content">
