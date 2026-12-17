@@ -51,27 +51,70 @@ mobileLayout.addEventListener('change', (event) => {
   }
 });
 
-document.querySelectorAll('[data-preview-form]').forEach((form) => {
+function formSubmissionError(response, result) {
+  if (response.status === 429) {
+    return 'The submission limit has been reached. Please wait and try again later.';
+  }
+  if (response.status >= 500) {
+    return 'Formspree is temporarily unavailable. Please try again later.';
+  }
+  const hasFieldErrors = Array.isArray(result?.errors) && result.errors.some((error) => error?.field);
+  if (response.status === 400 || response.status === 422 || hasFieldErrors) {
+    return 'Formspree could not validate your submission. Please check your entries and try again.';
+  }
+  return 'We could not confirm your submission. Please try again later.';
+}
+
+document.querySelectorAll('[data-formspree]').forEach((form) => {
+  const button = form.querySelector('.form-submit');
+  const buttonLabel = button.textContent;
   const status = form.querySelector('.form-status');
-  const requiredText = form.querySelectorAll('input[type="text"][required], textarea[required]');
+  const requiredTextareas = form.querySelectorAll('textarea[required]');
 
   form.addEventListener('input', (event) => {
     event.target.setCustomValidity('');
-    status.textContent = '';
+    if (!button.disabled) status.textContent = '';
   });
 
-  form.addEventListener('submit', (event) => {
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    requiredText.forEach((field) => {
+    if (button.disabled) return;
+
+    requiredTextareas.forEach((field) => {
       field.setCustomValidity(field.value.trim() ? '' : 'Enter a value for this field.');
     });
+    if (!form.reportValidity()) return;
 
-    if (form.reportValidity()) {
-      status.textContent = 'Fields checked locally. Sending is disabled in this preview.';
+    const restoreButtonFocus = document.activeElement === button;
+    button.disabled = true;
+    button.textContent = 'Submitting...';
+    status.textContent = 'Submitting...';
+
+    try {
+      const response = await fetch(form.action, {
+        method: form.method.toUpperCase(),
+        headers: { Accept: 'application/json' },
+        body: new FormData(form),
+      });
+      const result = await response.json().catch(() => null);
+      const confirmed = result?.ok === true || (typeof result?.next === 'string' && result.next.trim() !== '');
+
+      if (response.ok && confirmed && result?.ok !== false && !result?.error && !result?.errors?.length) {
+        form.reset();
+        status.textContent = form.dataset.successMessage;
+      } else {
+        status.textContent = formSubmissionError(response, result);
+      }
+    } catch {
+      status.textContent = 'We could not reach Formspree. Check your connection and try again.';
+    } finally {
+      button.disabled = false;
+      button.textContent = buttonLabel;
+      if (restoreButtonFocus && document.activeElement === document.body) {
+        button.focus({ preventScroll: true });
+      }
     }
   });
-
-  form.querySelector('.form-check').disabled = false;
 });
 
 const projectGallery = document.querySelector('.project-gallery-grid');

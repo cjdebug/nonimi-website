@@ -1,18 +1,28 @@
 # NONIMI
 
-NONIMI is a student-led community animal welfare initiative associated with NSBM Green University. The preview includes all planned page sections. The volunteer and animal report forms are available for local validation only.
+NONIMI is a student-led community animal welfare initiative associated with NSBM Green University. The volunteer and animal report forms use separate Formspree endpoints.
 
 ## Preview in Live Server
 
 Open the project folder in VS Code. With the Live Server extension available, right-click `index.html` and select **Open with Live Server**. The local page opens in your browser and reloads as you save changes.
 
-## Preview the forms
+## Formspree configuration
 
-Open Volunteer Registration or Report an Animal from the footer. Use sample values and choose **Check form**. Try leaving a required field empty, entering an invalid volunteer email and filling a required text field with only spaces. Correct those fields and check again to see the local validation message.
+The endpoint for each form is set in its `action` attribute in `index.html`.
 
-Both forms use `method="dialog"` during development and have no submission URL. The Check form buttons stay disabled until the local validation handler is ready. The handler stops submission and checks inputs in the browser. It sends and saves no form data.
+- Volunteer Registration uses `https://formspree.io/f/xdezdjoe`.
+- Animal Reports uses `https://formspree.io/f/xoewlbqy`.
 
-In Phase 09, confirm ownership and recipients for both Formspree forms before adding approved endpoints. Set the approved action and POST method, replace the preview handler with live submission handling, and update the form notices. Confirm errors, loading feedback and a success message based on the service response before launch.
+With JavaScript enabled, the visitor stays on the page and gets an inline result. The volunteer email field uses Formspree’s `email` name so notification replies can go to the volunteer. [Formspree Reply-To documentation](https://help.formspree.io/articles/building-your-form/email-reply-to-address)
+
+Without JavaScript, the browser uses a standard HTML POST with built-in validation. The browser can check required fields, email format, and the two single-line text patterns. The check for a report description made entirely of spaces requires JavaScript. Formspree displays its own confirmation page by default for an HTML POST. The account owner can configure a return URL on a supported plan. [Formspree confirmation redirects](https://help.formspree.io/articles/form-and-project-settings/thank-you-redirect)
+
+## Manually test both forms
+
+1. Open the site with Live Server and go to **Volunteer Registration**. Test with a blank required field, an invalid email address, and a name made up only of spaces. The browser should flag each entry before sending.
+2. Fill in the required fields with clearly marked test data. Use a test email address you control and select **Register Interest** once. Expect a short **Submitting...** state followed by an inline confirmation and cleared fields. Check the Volunteer Registration inbox in Formspree and verify that the expected recipient gets the notification.
+3. Open **Report an Animal**. Test a report description made up only of spaces first. Then submit a clearly marked fictional report with **Submit Report**. Check that it appears in the Animal Reports inbox, reaches the correct recipient, and shows the expected fields.
+4. To check the retry experience without sending a test entry, load the page first, switch the browser’s Network panel to **Offline**, and try either form with sample data. The error should appear inline, the fields should stay filled, and the button should be enabled again. Restore the network before any further tests.
 
 ## Confirm contact and SDG wording
 

@@ -322,19 +322,18 @@
           <p class="section-intro">Tell the team how you’d like to help. Your interests and availability can help NONIMI plan future activities.</p>
         </div>
 
-        <form class="form-card" id="volunteer-form" method="dialog" autocomplete="off" aria-labelledby="volunteer-form-title" aria-describedby="volunteer-preview volunteer-privacy" data-preview-form>
+        <form class="form-card" id="volunteer-form" action="https://formspree.io/f/xdezdjoe" method="post" autocomplete="off" aria-labelledby="volunteer-form-title" aria-describedby="volunteer-privacy" data-formspree data-success-message="Your volunteer interest was registered. Thank you!">
           <h3 id="volunteer-form-title">Volunteer interest form</h3>
-          <p class="form-preview" id="volunteer-preview">Preview only. Use sample details to check the form. Sending is disabled.</p>
           <p class="form-hint">Fields marked with * are required.</p>
 
           <div class="form-grid">
             <div class="form-field">
               <label for="volunteer-name">Full name <span aria-hidden="true">*</span></label>
-              <input id="volunteer-name" name="Full Name" type="text" maxlength="100" required>
+              <input id="volunteer-name" name="Full Name" type="text" pattern=".*\S.*" maxlength="100" required>
             </div>
             <div class="form-field">
               <label for="volunteer-email">Email address <span aria-hidden="true">*</span></label>
-              <input id="volunteer-email" name="Email" type="email" maxlength="254" required>
+              <input id="volunteer-email" name="email" type="email" maxlength="254" required>
             </div>
             <div class="form-field">
               <label for="volunteer-location">Town or district <span>(optional)</span></label>
@@ -359,8 +358,8 @@
             </div>
           </div>
 
-          <p class="form-hint form-privacy" id="volunteer-privacy">The team would use these details to organise volunteering and follow up. Leave out sensitive information, including ID numbers and home addresses.</p>
-          <button class="button button-primary form-check" type="submit" disabled>Check form</button>
+          <p class="form-hint form-privacy" id="volunteer-privacy">Formspree processes submissions for NONIMI. The team uses your details to organise volunteering and follow up. Leave out sensitive information such as ID numbers and home addresses.</p>
+          <button class="button button-primary form-submit" type="submit">Register Interest</button>
           <p class="form-status" role="status"></p>
         </form>
       </div>
@@ -378,9 +377,8 @@
           </aside>
         </div>
 
-        <form class="form-card" id="animal-report-form" method="dialog" autocomplete="off" aria-labelledby="report-form-title" aria-describedby="report-safety-description report-preview report-privacy" data-preview-form>
+        <form class="form-card" id="animal-report-form" action="https://formspree.io/f/xoewlbqy" method="post" autocomplete="off" aria-labelledby="report-form-title" aria-describedby="report-safety-description report-privacy" data-formspree data-success-message="Your report was submitted. Thank you!">
           <h3 id="report-form-title">Animal concern form</h3>
-          <p class="form-preview" id="report-preview">Preview only. Use a sample situation to check the form. Sending is disabled.</p>
           <p class="form-hint">Fields marked with * are required.</p>
 
           <div class="form-grid">
@@ -406,7 +404,7 @@
             </div>
             <div class="form-field form-field-full">
               <label for="animal-location">General location <span aria-hidden="true">*</span></label>
-              <input id="animal-location" name="Location" type="text" maxlength="160" aria-describedby="animal-location-hint" required>
+              <input id="animal-location" name="Location" type="text" pattern=".*\S.*" maxlength="160" aria-describedby="animal-location-hint" required>
               <p class="form-hint" id="animal-location-hint">Give a town or nearby public landmark.</p>
             </div>
             <div class="form-field form-field-full">
@@ -420,8 +418,8 @@
             </div>
           </div>
 
-          <p class="form-hint form-privacy" id="report-privacy">Leave contact details only if you want the team to follow up. Keep other people’s personal information and private addresses out of the report.</p>
-          <button class="button button-primary form-check" type="submit" disabled>Check form</button>
+          <p class="form-hint form-privacy" id="report-privacy">Formspree processes submissions for NONIMI. Share your contact details only for follow-up. Leave out other people’s personal details and private addresses.</p>
+          <button class="button button-primary form-submit" type="submit">Submit Report</button>
           <p class="form-status" role="status"></p>
         </form>
       </div>

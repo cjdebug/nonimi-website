@@ -579,15 +579,8 @@ a { color: inherit; }
   background: var(--white);
 }
 
-.form-preview {
-  margin-block: var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--space-1);
-  background: rgb(164 213 130 / 26%);
-  font-size: 0.95rem;
-}
-
 .form-hint { color: var(--teal); font-size: 0.88rem; }
+.form-card h3 + .form-hint { margin-block-start: var(--space-2); }
 
 .form-grid {
   display: grid;
@@ -615,8 +608,8 @@ a { color: inherit; }
 .form-field textarea { resize: vertical; }
 .form-card :focus-visible, .support-panel :focus-visible, .sdg-card :focus-visible { outline-color: var(--teal); }
 .form-privacy { margin-block: var(--space-4) var(--space-3); }
-.form-check:hover, .form-check:focus-visible { background: var(--teal); color: var(--white); }
-.form-check:disabled { background: var(--cream); color: var(--teal); cursor: default; }
+.form-submit:hover, .form-submit:focus-visible { background: var(--teal); color: var(--white); }
+.form-submit:disabled { background: var(--cream); color: var(--teal); cursor: wait; }
 .form-status:not(:empty) { margin-block-start: var(--space-2); color: var(--teal); font-weight: 600; }
 
 .support-panel {
