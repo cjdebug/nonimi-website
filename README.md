@@ -2,6 +2,10 @@
 
 NONIMI is a student-led community animal welfare initiative associated with NSBM Green University. The volunteer and animal report forms use separate Formspree endpoints.
 
+## Live Demo
+
+[View NONIMI Website](https://cjdebug.github.io/nonimi-website/)
+
 ## Preview in Live Server
 
 Open the project folder in VS Code. With the Live Server extension available, right-click `index.html` and select **Open with Live Server**. The local page opens in your browser and reloads as you save changes.
