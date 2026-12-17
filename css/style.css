@@ -686,7 +686,6 @@ a { color: inherit; }
 .contact-address a:hover { background-color: rgb(244 240 231 / 7%); }
 .contact-address a:last-child { border-block-end: 1px solid rgb(244 240 231 / 45%); }
 .contact-address a span { color: var(--soft-green); font-size: 0.86rem; font-weight: 700; }
-.contact-review { font-size: 0.88rem; }
 
 .site-footer { padding-block: clamp(2.5rem, 6vw, 4rem) var(--space-4); }
 .footer-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }

@@ -26,7 +26,21 @@ Without JavaScript, the browser uses a standard HTML POST with built-in validati
 
 ## Confirm contact and SDG wording
 
-Confirm the public email address and telephone number shown in Contact before removing the review note. The original site discusses food security and responsible resource use. The rebuild links those themes to the relevant UN goals and describes their relationship to NONIMI’s planned animal welfare work.
+Confirm that the public email address and telephone number shown in Contact are approved and monitored. The original site discusses food security and responsible resource use. The rebuild links those themes to UN Goals 2 and 12 and describes them as connections to NONIMI’s planned animal welfare work. Confirm that wording with the project team before launch.
+
+## Prepare a Netlify release
+
+Use the repository root as the base directory. For a future Git-connected deploy, use the following build command to stage only the website files and set the publish directory to `dist`.
+
+```sh
+mkdir dist && cp index.html dist/ && cp -R css js assets dist/
+```
+
+Keep any private material outside the website asset folders. Verify that the publish folder contains `index.html`, `css/`, `js/` and `assets/`. Keep `AGENTS.md`, this README, Git metadata, private documents and development files outside the publish folder. The site needs no package installation, server functions or SPA redirect. [Netlify build configuration](https://docs.netlify.com/build/configure-builds/overview/)
+
+Before publishing, confirm access to the intended Netlify project, the public URL and the QR code destination. Once the final URL and sharing image are approved, add the canonical link and the absolute `og:url` and `og:image` values in `index.html`. The current browser-tab icon is a temporary letter N.
+
+Both Formspree dashboards previously received manual test entries. Confirm the project account owner, notification recipients and team access. If the account restricts allowed domains, include the approved hosting URL and verify notification delivery before launch.
 
 ## Replace the hero photos
 

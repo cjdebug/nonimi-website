@@ -19,3 +19,4 @@ Thumbs.db
 
 # Netlify local files
 .netlify/
+/dist/

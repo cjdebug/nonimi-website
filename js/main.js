@@ -172,12 +172,15 @@ document.querySelectorAll('[data-formspree]').forEach((form) => {
     button.disabled = true;
     button.textContent = 'Submitting...';
     status.textContent = 'Submitting...';
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
 
     try {
       const response = await fetch(form.action, {
         method: form.method.toUpperCase(),
         headers: { Accept: 'application/json' },
         body: new FormData(form),
+        signal: controller.signal,
       });
       const result = await response.json().catch(() => null);
       const confirmed = result?.ok === true || (typeof result?.next === 'string' && result.next.trim() !== '');
@@ -189,8 +192,11 @@ document.querySelectorAll('[data-formspree]').forEach((form) => {
         status.textContent = formSubmissionError(response, result);
       }
     } catch {
-      status.textContent = 'We could not reach Formspree. Check your connection and try again.';
+      status.textContent = controller.signal.aborted
+        ? 'We could not confirm your submission in time. Please try again later.'
+        : 'We could not reach Formspree. Check your connection and try again.';
     } finally {
+      clearTimeout(timeout);
       button.disabled = false;
       button.textContent = buttonLabel;
       if (restoreButtonFocus && document.activeElement === document.body) {
