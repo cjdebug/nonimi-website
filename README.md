@@ -32,7 +32,7 @@ Confirm the public email address and telephone number shown in Contact before re
 
 1. Put the approved project photographs in `assets/images/`. Portrait images cropped to 400 × 500 pixels or larger fit the gallery well.
 2. In `index.html`, find `.hero-gallery` and update each image's `src` and `alt`. The `alt` text should briefly describe what is visible. Update `width` and `height` to match the replacement file's dimensions.
-3. Update the caption when genuine project photographs replace the temporary images. Preview the photos on a phone-sized screen to check how they crop.
+3. Update the gallery’s `aria-label` when genuine project photographs replace the illustrative images. Phones show the four images in the first and last desktop columns. Preview their crops on a phone-sized screen.
 
 ## Update verified impact figures
 

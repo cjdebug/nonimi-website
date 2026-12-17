@@ -1,4 +1,5 @@
 const menuToggle = document.querySelector('.menu-toggle');
+const siteHeader = document.querySelector('.site-header');
 const navigation = document.querySelector('#primary-navigation');
 const mobileLayout = window.matchMedia('(max-width: 56rem)');
 const localNavLinks = [...navigation.querySelectorAll('a[href^="#"]')];
@@ -12,11 +13,15 @@ menuToggle.addEventListener('click', () => {
   setMenuOpen(menuToggle.getAttribute('aria-expanded') === 'false');
 });
 
-document.querySelector('.site-header').addEventListener('keydown', (event) => {
+siteHeader.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
     setMenuOpen(false);
     menuToggle.focus();
   }
+});
+
+siteHeader.addEventListener('focusout', (event) => {
+  if (event.relatedTarget && !siteHeader.contains(event.relatedTarget)) setMenuOpen(false);
 });
 
 localNavLinks.forEach((link) => {
@@ -29,16 +34,94 @@ localNavLinks.forEach((link) => {
   });
 });
 
-function updateCurrentLink() {
-  const hash = window.location.hash || '#home';
-  const section = hash === '#education' ? '#work' : hash;
-  const currentLink = localNavLinks.find((link) => link.hash === section);
-  navigation.querySelector('[aria-current]')?.removeAttribute('aria-current');
-  currentLink?.setAttribute('aria-current', 'location');
+const homeLink = localNavLinks.find((link) => link.hash === '#home');
+const sectionLinks = [...document.querySelectorAll('main > section[id]')].flatMap((section) => {
+  const link = localNavLinks.find((item) => item.hash === '#' + section.id);
+  return link ? [{ section, link }] : [];
+}).reverse();
+
+let currentLink = navigation.querySelector('[aria-current]');
+let navigationFrame = 0;
+let fragmentTimer = 0;
+
+function setCurrentLink(link) {
+  if (link === currentLink) return;
+  currentLink?.removeAttribute('aria-current');
+  link.setAttribute('aria-current', 'location');
+  currentLink = link;
 }
 
-window.addEventListener('hashchange', updateCurrentLink);
-updateCurrentLink();
+function linkAt(line, buffer = 0) {
+  // Sections without a menu link keep the preceding linked section active.
+  return sectionLinks.find(({ section, link }) => {
+    const boundary = line + (link === currentLink ? buffer : -buffer);
+    return section.getBoundingClientRect().top <= boundary;
+  })?.link ?? homeLink;
+}
+
+function updateCurrentLink() {
+  navigationFrame = 0;
+  if (fragmentTimer) return;
+
+  if (window.scrollY <= 1) {
+    setCurrentLink(homeLink);
+    return;
+  }
+  if (document.documentElement.scrollHeight - window.innerHeight - window.scrollY <= 1) {
+    setCurrentLink(sectionLinks[0].link);
+    return;
+  }
+
+  const headerBottom = Math.max(0, siteHeader.getBoundingClientRect().bottom);
+  const readingLine = headerBottom + (window.innerHeight - headerBottom) / 4;
+  setCurrentLink(linkAt(readingLine, 12));
+}
+
+function resumeScrollTracking() {
+  clearTimeout(fragmentTimer);
+  fragmentTimer = 0;
+  queueCurrentLinkUpdate();
+}
+
+function waitForFragmentScroll() {
+  clearTimeout(fragmentTimer);
+  fragmentTimer = setTimeout(resumeScrollTracking, 150);
+}
+
+function queueCurrentLinkUpdate() {
+  if (fragmentTimer) {
+    waitForFragmentScroll();
+  } else if (!navigationFrame) {
+    navigationFrame = requestAnimationFrame(updateCurrentLink);
+  }
+}
+
+function highlightFragment(hash) {
+  const target = document.getElementById(hash.slice(1));
+  if (!target) {
+    resumeScrollTracking();
+    return;
+  }
+
+  setCurrentLink(linkAt(target.getBoundingClientRect().top));
+  // Keep the requested link active while the browser scrolls to the fragment.
+  waitForFragmentScroll();
+}
+
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  highlightFragment(link.hash);
+});
+
+window.addEventListener('scroll', queueCurrentLinkUpdate, { passive: true });
+window.addEventListener('resize', queueCurrentLinkUpdate);
+window.addEventListener('hashchange', () => highlightFragment(window.location.hash));
+window.addEventListener('popstate', queueCurrentLinkUpdate);
+window.addEventListener('pageshow', queueCurrentLinkUpdate);
+window.addEventListener('wheel', resumeScrollTracking, { passive: true });
+window.addEventListener('touchstart', resumeScrollTracking, { passive: true });
+highlightFragment(window.location.hash);
 
 mobileLayout.addEventListener('change', (event) => {
   const focusedElement = document.activeElement;
@@ -160,5 +243,25 @@ if (typeof photoLightbox.showModal === 'function') {
     startedOnBackdrop = false;
     photoTrigger?.focus({ preventScroll: true });
     photoTrigger = undefined;
+  });
+}
+
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+if ('IntersectionObserver' in window && !reducedMotion.matches) {
+  const editorialBlocks = document.querySelectorAll('.about-photo, .work-heading, .impact-heading, .project-gallery-heading');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) return;
+      observer.unobserve(target);
+      if (reducedMotion.matches) return;
+
+      target.classList.add('section-entering');
+      target.addEventListener('animationend', () => target.classList.remove('section-entering'), { once: true });
+    });
+  });
+
+  editorialBlocks.forEach((block) => {
+    if (block.getBoundingClientRect().top >= window.innerHeight) observer.observe(block);
   });
 }
